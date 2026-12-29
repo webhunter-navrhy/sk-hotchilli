@@ -1,0 +1,8 @@
+{
+ "slug":"sk-hotchilli","nazev":"Hot chilli lode","url":"https://webhunter-navrhy.github.io/sk-hotchilli/","base":"/sk-hotchilli/","lang":"sk",
+ "popis":"Prenájom lode s kapitánom v Bratislave. Súkromné výletné plavby po Dunaji pre partiu do 11 osôb, 12 trás, sekt v cene. Vyberte si trasu, termín a miesto nástupu.",
+ "navrh":true,"domena":"prenajom-lodi.sk","og_image":"parta-hrad.jpg","logo":"static/img/logo.svg","theme_color":"#d3121c","typ":"LocalBusiness","ico":"46985387",
+ "kontakt":{"email":"info@prenajom-lodi.sk","telefon":"+421 910 312 399","telefon2":"+421 910 569 933","adresa":{"ulice":"Komárovská 47","psc":"821 06","mesto":"Bratislava","zeme":"SK"}},
+ "oteviraci_doba":[],"sameas":[],"cenove_rozpeti":"150–600 €","formular":{"endpoint":"","demo":true,"predmet":"Rezervácia plavby z webu"},
+ "nav":[{"text":"Plavby a mapa","href":"#plavby"},{"text":"Na akú príležitosť","href":"#prilezitosti"},{"text":"Loď","href":"#lod"},{"text":"Nástup","href":"#nastup"},{"text":"Poukaz","href":"#poukaz"},{"text":"Kontakt","href":"#kontakt"}]
+}

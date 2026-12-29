@@ -1,0 +1,5 @@
+[
+{"id":"marina","nazev":"Marina Vlčie hrdlo","popis":"Naša domovská marina. Vlčie hrdlo 9556, športovo-rekreačný bazén č. 4, riečny km 1864,8.","cena":0,"mapa":"https://www.google.com/maps/search/?api=1&query=Marina+Vl%C4%8Die+hrdlo+Bratislava"},
+{"id":"sundeck","nazev":"Sundeck","popis":"Petržalský breh pri Starom moste.","cena":30,"mapa":"https://www.google.com/maps/search/?api=1&query=Sundeck+Bratislava+Star%C3%BD+most"},
+{"id":"huma","nazev":"HUMA 6 / Twin City Gate","popis":"Staromestský breh, priamo v centre.","cena":50,"mapa":"https://www.google.com/maps/search/?api=1&query=HUMA+6+Bratislava+n%C3%A1bre%C5%BEie"}
+]

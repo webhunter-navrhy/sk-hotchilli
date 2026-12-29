@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ titulek or site.nazev }}</title>
+<meta name="description" content="{{ popis or site.popis }}">
+{% if site.navrh or noindex %}<meta name="robots" content="noindex, nofollow">{% endif %}
+<meta name="theme-color" content="{{ site.theme_color }}">
+<link rel="canonical" href="{{ site.url }}{{ cesta or '' }}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="sk_SK">
+<meta property="og:title" content="{{ titulek or site.nazev }}">
+<meta property="og:description" content="{{ popis or site.popis }}">
+<meta property="og:url" content="{{ site.url }}{{ cesta or '' }}">
+{% if og_url %}<meta property="og:image" content="{{ og_url }}">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">{% endif %}
+<link rel="icon" href="{{ asset('img/favicon.svg') }}" type="image/svg+xml">
+<link rel="preload" href="{{ base }}fonts/gabarito-500-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ asset('css/style.css') }}">
+{% block head %}{% endblock %}
+{% if jsonld %}<script type="application/ld+json">{{ jsonld|safe }}</script>{% endif %}
+</head>
+<body>
+<a class="skip" href="#obsah">Preskočiť na obsah</a>
+<header class="hlavicka">
+  <a href="{{ url('') }}" class="logo"><img src="{{ asset('img/logo.svg') }}" alt="Hot chilli lode" width="123" height="40"></a>
+  <a class="h-tel" href="tel:{{ site.kontakt.telefon|replace(' ','') }}"><span>{{ site.kontakt.telefon }}</span><b>Zavolať</b></a>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="menu"><span></span><span></span><b>Menu</b></button>
+  <nav id="menu" aria-label="Hlavná navigácia">
+    {% for n in site.nav %}<a href="{{ url('') }}{{ n.href }}">{{ n.text }}</a>{% endfor %}
+    <a class="tl" href="{{ url('') }}#rezervacia">Rezervovať termín</a>
+  </nav>
+</header>
+<main id="obsah">
+{% block obsah %}{% endblock %}
+</main>
+<footer class="paticka" id="kontakt">
+  <div class="noc">{{ img('most-noc.jpg','Osvetlený most Apollo v noci z hladiny Dunaja','100vw') }}</div>
+  <div class="wrap pat">
+    <div class="pat-a">
+      <img src="{{ asset('img/logo-svetle.svg') }}" alt="Hot chilli lode" width="172" height="56" loading="lazy">
+      <p>Prenájom lode s kapitánom a výletné plavby po Dunaji v Bratislave.</p>
+    </div>
+    <div>
+      <h2>Kontakt</h2>
+      <p class="velke"><a href="mailto:{{ site.kontakt.email }}">{{ site.kontakt.email }}</a><br>
+      <a href="tel:{{ site.kontakt.telefon|replace(' ','') }}">{{ site.kontakt.telefon }}</a><br>
+      <a href="tel:{{ site.kontakt.telefon2|replace(' ','') }}">{{ site.kontakt.telefon2 }}</a></p>
+    </div>
+    <div>
+      <h3>Odkiaľ vyplávame</h3>
+      <p>Marina Vlčie hrdlo 9556<br>821 08 Bratislava<br>bazén č. 4, riečny km 1864,8</p>
+    </div>
+    <div>
+      <h3>Firma</h3>
+      <p>Hot chilli lode, s.r.o.<br>Komárovská 47, 821 06 Bratislava 2<br>IČO 46985387<br>IČ DPH SK2023689701</p>
+    </div>
+  </div>
+</footer>
+{% block data %}{% endblock %}
+<script src="{{ asset('js/main.js') }}" defer></script>
+</body>
+</html>

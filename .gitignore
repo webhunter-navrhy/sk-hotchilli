@@ -1,0 +1,14 @@
+dist/
+.cache/
+qa/
+__pycache__/
+_snimky/
+kolaz_mobil.png
+kolaz_pc.png
+qa.json
+review.json
+.review_kola.json
+*.bak*
+brief.json
+koncept.md
+*.log

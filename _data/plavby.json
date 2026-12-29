@@ -1,0 +1,237 @@
+[
+ {
+  "id": "romanticka",
+  "nazev": "Romantická plavba",
+  "dlzka": "1 hodina",
+  "skupina": "kratke",
+  "od": "marina",
+  "do": "karlovka",
+  "ceny": null,
+  "popis": "Plavba len pre vás dvoch, prípadne pre dva páry. Mesto, mosty a hrad z hladiny, na palube sekt.",
+  "foto": "par-most.jpg",
+  "alt": "Pár v siluete si pripíja na lodi pod Starým mostom",
+  "ceny_rom": {
+   "den": [
+    150,
+    180
+   ],
+   "vecer": [
+    180,
+    210
+   ]
+  },
+  "cena_od": 150,
+  "sekt": ""
+ },
+ {
+  "id": "rozlucka",
+  "nazev": "Rozlúčka so slobodou",
+  "dlzka": "1 hodina",
+  "skupina": "kratke",
+  "od": "marina",
+  "do": "karlovka",
+  "ceny": [
+   190,
+   240,
+   270
+  ],
+  "popis": "Prípitok pod hradom a vlastná hudba na palube. Tancovať sa na lodi dá.",
+  "foto": "rozlucka-balony.jpg",
+  "alt": "Kamarátky s balónmi na palube, v pozadí most Apollo",
+  "cena_od": 190,
+  "sekt": ""
+ },
+ {
+  "id": "nabrezie",
+  "nazev": "Nábrežie Bratislavy",
+  "dlzka": "1 hodina",
+  "skupina": "kratke",
+  "od": "marina",
+  "do": "karlovka",
+  "ceny": [
+   190,
+   240,
+   270
+  ],
+  "popis": "Eurovea, osobný prístav, Reduta, hrad a podhradie. Popod mosty až ku Karloveskému ramenu.",
+  "foto": "pripitok-hrad.jpg",
+  "alt": "Skupina si pripíja na lodi, za ňou Bratislavský hrad",
+  "cena_od": 190,
+  "sekt": ""
+ },
+ {
+  "id": "zapad",
+  "nazev": "Zlatá hodinka – Sunset",
+  "dlzka": "1 hodina",
+  "skupina": "kratke",
+  "od": "marina",
+  "do": "karlovka",
+  "ceny": [
+   200,
+   250,
+   280
+  ],
+  "popis": "Najkrajšia hodina z celého dňa na plavbu. Vyplávame tak, aby ste západ slnka videli z vody.",
+  "foto": "hrad-sumrak.jpg",
+  "alt": "Bratislavský hrad za súmraku z paluby lode",
+  "cena_od": 200,
+  "sekt": "",
+  "max": 11,
+  "casy": [
+   "pri západe slnka"
+  ]
+ },
+ {
+  "id": "vecerna",
+  "nazev": "Večerná Bratislava",
+  "dlzka": "1 hodina",
+  "skupina": "kratke",
+  "od": "marina",
+  "do": "karlovka",
+  "ceny": [
+   220,
+   260,
+   300
+  ],
+  "popis": "Po zotmení, medzi 18:00 a 22:00. Osvetlené mosty a hrad, loď svieti tiež.",
+  "foto": "lod-led.jpg",
+  "alt": "Loď s hosťami osvetlená modrými svetlami",
+  "cena_od": 220,
+  "sekt": "",
+  "casy": [
+   "18:00",
+   "19:00",
+   "20:00",
+   "21:00",
+   "22:00"
+  ]
+ },
+ {
+  "id": "jarovecke",
+  "nazev": "Jarovecké rameno",
+  "dlzka": "1,5 hodiny",
+  "skupina": "stredne",
+  "od": "marina",
+  "do": "jarovecke",
+  "ceny": [
+   230,
+   260,
+   290
+  ],
+  "popis": "Hausboaty, vyradené dunajské lode, na ktorých sa dnes býva, a ticho mimo hlavného toku.",
+  "foto": "hausboaty.jpg",
+  "alt": "Hostia na lodi pozorujú hausboat v Jaroveckom ramene",
+  "cena_od": 230,
+  "sekt": "",
+  "len_marina": true
+ },
+ {
+  "id": "nabrezie-jarovecke",
+  "nazev": "Nábrežie a Jarovecké rameno",
+  "dlzka": "2 hodiny",
+  "skupina": "stredne",
+  "od": "karlovka",
+  "do": "jarovecke",
+  "ceny": [
+   260,
+   300,
+   330
+  ],
+  "popis": "Mesto z vody aj pokojné rameno s hausboatmi v jednej plavbe.",
+  "foto": "lod-voda.jpg",
+  "alt": "Pontónová loď na pokojnej hladine",
+  "cena_od": 260,
+  "sekt": ""
+ },
+ {
+  "id": "devin",
+  "nazev": "Hrad Devín",
+  "dlzka": "2 hodiny",
+  "skupina": "stredne",
+  "od": "marina",
+  "do": "devin",
+  "ceny": [
+   270,
+   310,
+   360
+  ],
+  "popis": "Okolo Eurovey, SND, hradu a River Parku až pod Devín. Pod hradom zastavíme na sekt.",
+  "foto": "devin.jpg",
+  "alt": "Skala a hrad Devín z hladiny Dunaja",
+  "cena_od": 270,
+  "sekt": ""
+ },
+ {
+  "id": "danubiana",
+  "nazev": "Jarovecké rameno a Danubiana",
+  "dlzka": "3 hodiny",
+  "skupina": "dlhe",
+  "od": "marina",
+  "do": "danubiana",
+  "ceny": [
+   300,
+   340,
+   390
+  ],
+  "popis": "Cez rameno na vodné dielo Čunovo ku galérii Danubiana.",
+  "foto": "pripitok-most.jpg",
+  "alt": "Priatelia si pripíjajú na palube pri Starom moste",
+  "cena_od": 300,
+  "sekt": ""
+ },
+ {
+  "id": "hainburg",
+  "nazev": "Devín a Hainburg",
+  "dlzka": "2,5 až 3 hodiny",
+  "skupina": "dlhe",
+  "od": "marina",
+  "do": "hainburg",
+  "ceny": [
+   300,
+   350,
+   400
+  ],
+  "popis": "Popod Devín do Rakúska, nábrežie Hainburgu si pozriete z člna.",
+  "foto": "hainburg.jpg",
+  "alt": "Nábrežie a kostol v Hainburgu z hladiny Dunaja",
+  "cena_od": 300,
+  "sekt": ""
+ },
+ {
+  "id": "rameno-devin",
+  "nazev": "Jarovecké rameno a Devín alebo Hamuliakovo",
+  "dlzka": "3 až 4 hodiny",
+  "skupina": "dlhe",
+  "od": "devin",
+  "do": "hamuliakovo",
+  "ceny": [
+   380,
+   430,
+   500
+  ],
+  "popis": "Rameno a k nemu Devín, alebo Hamuliakovo, kde sa Dunaj rozlieva do šírky ako more.",
+  "foto": "kapitan-devin.jpg",
+  "alt": "Kapitán za kormidlom, za ním skala Devín",
+  "cena_od": 380,
+  "sekt": ""
+ },
+ {
+  "id": "orth",
+  "nazev": "Orth an der Donau",
+  "dlzka": "4 až 5 hodín",
+  "skupina": "dlhe",
+  "od": "marina",
+  "do": "orth",
+  "ceny": [
+   400,
+   500,
+   600
+  ],
+  "popis": "Celý výlet do Rakúska s reštauráciou pri vode. Dve hodiny čakania na mieste máte v cene.",
+  "foto": "orth.jpg",
+  "alt": "Reštaurácia so záhradou v Orth an der Donau",
+  "cena_od": 400,
+  "sekt": "2× pre 1 až 7 osôb, 4× pre 8 až 11 osôb",
+  "max": 11
+ }
+]

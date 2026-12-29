@@ -1,0 +1,148 @@
+{% extends "_base.html" %}
+{% set titulek = 'Prenájom lode s kapitánom v Bratislave | Hot chilli lode' %}
+{% block head %}<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{% for o in data.otazky %}{"@type":"Question","name":{{ o.q|tojson }},"acceptedAnswer":{"@type":"Answer","text":{{ o.a|tojson }}}}{{ "," if not loop.last }}{% endfor %}]}</script>{% endblock %}
+{% macro cena3(p) %}{% if p.ceny %}{{ p.ceny[0] }} €{% endif %}{% endmacro %}
+{% block obsah %}
+<section class="hero">
+  <div class="hero-foto">{{ img('parta-hrad.jpg','Partia kamarátok s prípitkom na palube, nad nimi Bratislavský hrad','(max-width:900px) 100vw, 66vw',eager=true) }}</div>
+  <div class="trup"><div>
+    <h1>Loď na Dunaji len pre vás a vašu partiu</h1>
+    <p>Kapitán kormidluje, sekt je v cene. Vezmeme vás pod hrad, na Devín alebo až do Rakúska, najviac jedenástich na jednej lodi.</p>
+  </div></div>
+  <form class="rychlo" id="rychlo">
+    <label>Plavba<select name="plavba">{% for p in data.plavby %}<option value="{{ p.id }}"{% if p.id=='nabrezie' %} selected{% endif %}>{{ p.nazev }}, od {{ p.cena_od }} €</option>{% endfor %}</select></label>
+    <label>Dátum<input type="date" name="datum"></label>
+    <label>Počet osôb<input type="number" name="osoby" min="1" max="22" value="6" inputmode="numeric"></label>
+    <button class="tl" type="submit">Pokračovať k rezervácii</button>
+  </form>
+</section>
+
+<section class="sekcia wrap kedy" id="kedy">
+  <h2>Na obed, za západu, alebo po zotmení</h2>
+  <div class="kedy-r">
+    <a class="kd" href="#plavby" data-vyber="nabrezie">{{ img('rodina-hrad.jpg','Rodina s deťmi vo vestách máva na palube pod Bratislavským hradom','(max-width:700px) 100vw, 40vw') }}
+      <strong>Cez deň</strong><span>Hodina popri nábreží od 190 €</span></a>
+    <a class="kz" href="#plavby" data-vyber="zapad">{{ img('zapad.jpg','Dve ženy na palube pri západe slnka nad Dunajom','(max-width:700px) 60vw, 24vw') }}
+      <strong>Pri západe slnka</strong><span>Zlatá hodinka od 200 €</span></a>
+    <a class="kn" href="#plavby" data-vyber="vecerna">{{ img('noc-led.jpg','Loď v noci svieti namodro a odráža sa v hladine','(max-width:700px) 100vw, 32vw') }}
+      <strong>Po zotmení</strong><span>Večerná Bratislava od 220 €</span></a>
+  </div>
+</section>
+
+<section class="plavby" id="plavby">
+  <div class="wrap">
+    <div class="hl"><h2>Kam to bude? Vyberte si trasu</h2>
+    <p>Dvanásť plavieb z mariny vo Vlčom hrdle. Cena platí za celú loď, nie za osobu.</p></div>
+    <div class="vyber">
+      <div class="zoznam" id="zoznam">
+      {% for k,n in [('kratke','Hodina na vode'),('stredne','Hodina a pol až dve'),('dlhe','Tri hodiny a viac')] %}
+        <h3>{{ n }}</h3>
+        <ul>{% for p in data.plavby if p.skupina==k %}<li><button type="button" class="pl" data-id="{{ p.id }}" aria-expanded="false"><span>{{ p.nazev }}</span><small>{{ p.dlzka }}</small><b>od {{ p.cena_od }} €</b></button></li>{% endfor %}</ul>
+      {% endfor %}
+      </div>
+      <div class="panel" id="panel" aria-live="polite">
+        <svg class="mapa" id="mapa" viewBox="0 0 1000 480" role="img" aria-label="Schéma Dunaja od Orthu po Hamuliakovo s vyznačenou trasou plavby">
+          <path class="breh" d="M322 0C330 40 338 62 352 92"/>
+          <text class="stat" x="150" y="60">Rakúsko</text><text class="stat" x="420" y="60">Slovensko</text>
+          <path class="rieka" id="rieka" d="M-30 150C20 150 40 118 80 128S170 205 235 196 320 118 372 118 430 186 482 182 540 150 585 158 660 178 700 186 780 200 812 262 838 370 880 402 960 430 1030 440"/>
+          <path class="rameno" id="rameno" d="M770 212C742 240 716 262 716 306S770 384 812 392 858 396 880 402"/>
+          <g class="mosty"><path d="M508 158v40M566 134v40M622 142v44M668 156v44M738 170v46"/></g>
+          <path class="trasa" id="trasa" d="" pathLength="1"/>
+          <g id="body"></g>
+        </svg>
+        <p class="mapa-p">Schéma rieky, nie je v mierke. Čiarky sú bratislavské mosty.</p>
+        <div class="detail">
+          <div class="d-foto" id="d-foto">{% for p in data.plavby %}<div data-f="{{ p.id }}" hidden>{{ img(p.foto,p.alt,'(max-width:900px) 90vw, 300px') }}</div>{% endfor %}</div>
+          <div class="d-text"><h3 id="d-nazev"></h3><p id="d-popis"></p>
+            <table class="d-ceny"><tbody id="d-ceny"></tbody></table>
+            <p class="d-sekt" id="d-sekt"></p>
+            <a class="tl" href="#rezervacia" id="d-rez">Rezervovať túto plavbu</a></div>
+        </div>
+      </div>
+    </div>
+    <details class="cennik"><summary>Celý cenník v jednej tabuľke</summary>
+      <div class="tab"><table><thead><tr><th>Plavba</th><th>1 až 7 osôb</th><th>8 až 9 osôb</th><th>10 až 11 osôb</th></tr></thead><tbody>
+      {% for p in data.plavby %}{% if p.ceny %}<tr><th>{{ p.nazev }}</th>{% for c in p.ceny %}<td>{{ c }} €</td>{% endfor %}</tr>{% else %}<tr><th>{{ p.nazev }}</th><td colspan="3">2 osoby: deň 150 €, večer 180 €<br>4 osoby: deň 180 €, večer 210 €</td></tr>{% endif %}{% endfor %}
+      </tbody></table></div></details>
+  </div>
+</section>
+
+<section class="sekcia wrap prilez" id="prilezitosti">
+  <h2>Či už pôjdete v kravate, kostýme, alebo v teniskách</h2>
+  <div class="moz">
+    <figure class="m1">{{ img('rozlucka-hrad.jpg','Kamarátky na rozlúčke so slobodou si pripíjajú pod hradom','(max-width:700px) 100vw, 56vw') }}<figcaption><strong>Rozlúčka so slobodou</strong> Vlastná hudba, prípitok pod hradom a miesto na tanec. <a href="#plavby" data-vyber="rozlucka">Od 190 €</a></figcaption></figure>
+    <figure class="m2">{{ img('romantika.jpg','Pár so sektom na prove lode, za nimi Dóm svätého Martina','(max-width:700px) 100vw, 36vw') }}<figcaption><strong>Len vy dvaja</strong> Výročie, žiadosť o ruku alebo obyčajný utorok. <a href="#plavby" data-vyber="romanticka">Od 150 €</a></figcaption></figure>
+    <figure class="m3">{{ img('firma.jpg','Skupina mužov v bielych košeliach s motýlikmi na palube','(max-width:700px) 100vw, 36vw') }}<figcaption><strong>Firma a klienti</strong> Do 11 ľudí jedna loď, do 22 dve. <a href="#rezervacia" data-osoby="12">Dopyt na dve lode</a></figcaption></figure>
+    <figure class="m4">{{ img('oslava.jpg','Priatelia sa bavia na palube pri ružovom večernom nebi','(max-width:700px) 100vw, 56vw') }}<figcaption><strong>Narodeniny a rodina</strong> Oslava, ktorú nemusíte doma upratovať. <a href="#plavby" data-vyber="zapad">Od 200 €</a></figcaption></figure>
+  </div>
+</section>
+
+<section class="lod" id="lod">
+  <div class="lod-f">{{ img('lod-molo.jpg','Pontónová loď s hosťami pri móle, nad ňou most Apollo','(max-width:900px) 100vw, 58vw') }}</div>
+  <div class="lod-t">
+    <h2>Nemusíte loď vlastniť, stačí si ju u nás objednať</h2>
+    <p>Široká pontónová loď so sedením dokola, strieškou proti slnku a voľnou plochou uprostred. Preukaz nepotrebujete, vezie vás náš kapitán.</p>
+    <h3>V cene plavby</h3>
+    <ul><li>kapitán na celú plavbu</li><li>fľaša sektu pre 1 až 7 osôb, dve fľaše pre 8 až 11</li><li>minerálky</li><li>vaša vlastná hudba na palube</li></ul>
+  </div>
+</section>
+
+<section class="sekcia wrap nastup" id="nastup">
+  <h2>Kde nastúpite</h2>
+  <ul>{% for n in data.nastup %}<li><h3>{{ n.nazev }}</h3><p>{{ n.popis }}</p><b>{{ 'v cene' if n.cena==0 else '+' ~ n.cena ~ ' €' }}</b><a href="{{ n.mapa }}" target="_blank" rel="noopener">Otvoriť v mapách</a></li>{% endfor %}</ul>
+</section>
+
+<section class="rez" id="rezervacia">
+  <div class="wrap">
+    <div class="hl"><h2>Rezervujte si termín</h2><p>Cena sa počíta hneď. Plavbu treba objednať aspoň dva dni vopred.</p></div>
+    <form id="rez" class="rez-g" novalidate>
+      <div class="kroky">
+        <fieldset><legend>Plavba a počet osôb</legend>
+          <div class="dva"><label>Plavba<select name="plavba" id="r-plavba">{% for p in data.plavby %}<option value="{{ p.id }}">{{ p.nazev }} ({{ p.dlzka }})</option>{% endfor %}</select></label>
+          <div class="pocet"><span id="os-l">Počet osôb</span><div><button type="button" data-k="-1" aria-label="O osobu menej">−</button><output id="r-osoby" aria-labelledby="os-l">6</output><button type="button" data-k="1" aria-label="O osobu viac">+</button></div></div></div>
+          <label class="chk"><input type="checkbox" name="poukaz" id="r-poukaz"><span>Je to darček, chcem poukaz bez dátumu</span></label>
+          <p class="pozn" id="r-pozn" role="status" hidden></p>
+        </fieldset>
+        <fieldset class="s-datum"><legend>Dátum a čas</legend>
+          <div class="kal-g"><div class="kal" id="kal"><div class="kal-h"><button type="button" id="k-pred" aria-label="Predošlý mesiac">‹</button><strong id="k-mes" aria-live="polite"></strong><button type="button" id="k-dal" aria-label="Ďalší mesiac">›</button></div>
+          <div class="kal-d" aria-hidden="true"><span>po</span><span>ut</span><span>st</span><span>št</span><span>pi</span><span>so</span><span>ne</span></div><div class="kal-m" id="k-dni"></div></div>
+          <div class="casy"><label>Čas vyplávania<select name="cas" id="r-cas"></select></label><p id="r-slnko"></p></div></div>
+        </fieldset>
+        <fieldset class="s-nastup"><legend>Miesto nástupu</legend>
+          <div class="volby" id="r-nastup">{% for n in data.nastup %}<label><input type="radio" name="nastup" value="{{ n.id }}"{% if loop.first %} checked{% endif %}><span>{{ n.nazev }}<b>{{ 'v cene' if n.cena==0 else '+' ~ n.cena ~ ' €' }}</b></span></label>{% endfor %}</div>
+        </fieldset>
+        <fieldset><legend>Vaše údaje</legend>
+          <div class="dva"><label>Meno a priezvisko<input name="meno" autocomplete="name" required></label><label>E-mail<input name="email" type="email" autocomplete="email" required></label></div>
+          <label>Telefón (nepovinné, pre prípad zmeny počasia)<input name="tel" type="tel" autocomplete="tel"></label>
+          <label>Odkaz pre kapitána (nepovinné)<textarea name="odkaz" rows="3"></textarea></label>
+        </fieldset>
+        <fieldset class="s-platba"><legend>Platba</legend>
+          <div class="volby dve"><label><input type="radio" name="platba" value="karta" checked><span>Kartou online</span></label><label><input type="radio" name="platba" value="prevod"><span>Prevodom na účet</span></label></div>
+        </fieldset>
+      </div>
+      <aside class="listok" aria-label="Súhrn rezervácie"><div class="l-h"><span>Palubný lístok</span></div>
+        <strong class="l-n" id="l-nazev"></strong>
+        <dl><div><dt>Dátum</dt><dd id="l-datum"></dd></div><div><dt>Čas</dt><dd id="l-cas"></dd></div><div><dt>Osoby</dt><dd id="l-osoby"></dd></div><div><dt>Nástup</dt><dd id="l-nastup"></dd></div></dl>
+        <div class="l-c"><p id="l-roz"></p><strong id="l-cena" aria-live="polite"></strong></div>
+        <button class="tl biele" type="submit" id="l-tl">Rezervovať a zaplatiť</button>
+        <p class="l-u">Toto je ukážka návrhu. Rezervácia sa zatiaľ neodosiela a nič neplatíte.</p>
+        <p class="l-v">Radšej zavoláte? <a href="tel:{{ site.kontakt.telefon|replace(' ','') }}">{{ site.kontakt.telefon }}</a></p>
+      </aside>
+      <div class="hotovo" id="hotovo" tabindex="-1" hidden></div>
+    </form>
+  </div>
+</section>
+
+<section class="sekcia wrap poukaz" id="poukaz">
+  <div class="pk-t"><h2>Darček, z ktorého sa potešíte dvakrát</h2>
+  <p>Prvýkrát pri obdarovaní, druhýkrát pri plavbe. Poukaz vystavíme na ktorúkoľvek trasu, termín si obdarovaný vyberie sám.</p>
+  <a class="tl" href="#rezervacia" data-poukaz>Vybrať plavbu na poukaz</a></div>
+  <div class="pk-f">{{ img('noc-most.jpg','Kamarátky na lodi v noci pod Mostom SNP','(max-width:900px) 100vw, 50vw') }}</div>
+</section>
+
+<section class="sekcia wrap otazky">
+  <h2>Čo sa nás pýtate</h2>
+  <div>{% for o in data.otazky %}<details{% if loop.first %} open{% endif %}><summary>{{ o.q }}</summary><p>{{ o.a }}</p></details>{% endfor %}</div>
+</section>
+{% endblock %}
+{% block data %}<script type="application/json" id="d-plavby">{{ data.plavby|tojson }}</script><script type="application/json" id="d-nastup">{{ data.nastup|tojson }}</script>{% endblock %}
